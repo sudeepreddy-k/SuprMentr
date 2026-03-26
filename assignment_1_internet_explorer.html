@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 1: Internet Explorer</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: #f9f9f9;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: #2c3e50;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .diagram-container {
+            text-align: center;
+            margin: 2rem 0;
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+        }
+
+        .step {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+            border-left: 3px solid #3498db;
+        }
+
+        .step-title {
+            font-weight: bold;
+            color: #2980b9;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+    </style>
+    <!-- Include Mermaid.js for drawing the architecture -->
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Internet Explorer</h1>
+    </div>
+
+    <div class="container">
+        <h2>1. Client-Server Architecture</h2>
+        <p>The client-server architecture is a computing model in which multiple components communicate over a computer
+            network. It separates tasks or workloads between the providers of a resource or service, called
+            <strong>servers</strong>, and service requesters, called <strong>clients</strong>.</p>
+
+        <div class="diagram-container">
+            <div class="mermaid">
+                graph LR
+                Client[Client / Web Browser<br>📱 💻] -- "1. HTTP Request<br />(GET, POST)" --> Internet((Internet))
+                Internet -- "2. Forwards Request" --> Server[Web Server<br>🖥️ 🗄️]
+                Server -- "3. Processes Data /<br />Queries Database" --> Database[(Database)]
+                Database -- "4. Returns Data" --> Server
+                Server -- "5. HTTP Response<br />(HTML, CSS, JSON)" --> Internet
+                Internet -- "6. Delivers Response" --> Client
+
+                style Client fill:#e1f5fe,stroke:#03a9f4,stroke-width:2px;
+                style Server fill:#e8f5e9,stroke:#4caf50,stroke-width:2px;
+                style Database fill:#fff3e0,stroke:#ff9800,stroke-width:2px;
+                style Internet fill:#f3e5f5,stroke:#9c27b0,stroke-width:2px;
+            </div>
+        </div>
+
+        <h3>Key Components:</h3>
+        <ul>
+            <li><strong>Client:</strong> The user's device (laptop, smartphone) and software (web browser) that
+                initiates requests for resources.</li>
+            <li><strong>Server:</strong> A powerful computer or cluster of computers that stores web content and
+                processes incoming requests from clients.</li>
+            <li><strong>Network (Internet):</strong> The communication medium that transmits data packets between the
+                client and the server using standard protocols like TCP/IP and HTTP/HTTPS.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h2>2. What Happens When You Open a Website?</h2>
+        <p>Tracing the exact sequence of events when a user types a URL (e.g., <code>www.example.com</code>) into a
+            browser and hits Enter:</p>
+
+        <div class="step">
+            <div class="step-title">Step 1: URL Parsing and DNS Lookup</div>
+            <p>The browser extracts the domain name from the URL. Since computers communicate using IP addresses (e.g.,
+                <code>192.0.2.1</code>), the browser checks its cache. If not found, it asks the OS to perform a
+                <strong>DNS (Domain Name System) lookup</strong> to resolve the domain name into an IP address.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-title">Step 2: TCP/IP Connection (Three-Way Handshake)</div>
+            <p>Once the browser has the IP address, it initiates a TCP connection to the server. This involves a
+                three-way handshake (SYN, SYN-ACK, ACK) to ensure a reliable connection is established before sending
+                data. If HTTPS is used, a TLS handshake also occurs to secure and encrypt the connection.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-title">Step 3: Sending the HTTP Request</div>
+            <p>The browser sends an HTTP (or HTTPS) request message to the server. This message includes the request
+                method (e.g., GET to retrieve a web page), the specific path, protocol version, and headers containing
+                information about the browser (User-Agent) and cookies.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-title">Step 4: Server Processing</div>
+            <p>The web server receives the request, processes it, and identifies the required resource. This may involve
+                running server-side code (like PHP, Python, or Node.js) and querying a database to assemble dynamic
+                content.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-title">Step 5: Sending the HTTP Response</div>
+            <p>The server sends back an HTTP response. This response includes a status code (e.g., <code>200 OK</code>
+                for success, <code>404 Not Found</code> for an error), response headers, and the actual payload (the
+                HTML document, followed by CSS, JavaScript, and images).</p>
+        </div>
+
+        <div class="step">
+            <div class="step-title">Step 6: Browser Rendering</div>
+            <p>The browser receives the HTML and begins rendering the page. It constructs the DOM (Document Object
+                Model) tree, fetches linked assets (CSS, JS, images), applies styles using the CSSOM (CSS Object Model),
+                executes JavaScript logic, and finally paints the pixels onto the user's screen.</p>
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 5: Console Challenge</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .container {
+            background-color: #1e293b;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-width: 600px;
+            border: 1px solid #334155;
+        }
+        h1 {
+            color: #38bdf8;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .code-block {
+            background-color: #000;
+            color: #a7f3d0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier Prime', monospace;
+            text-align: left;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            border-left: 4px solid #10b981;
+        }
+        .key {
+            background-color: #334155;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-family: monospace;
+            box-shadow: 0 4px 0px #0f172a;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Console Challenge</h1>
+        <p>This page runs JavaScript calculator operations directly in the background!</p>
+        
+        <div class="code-block">
+            // The calculator has triggered automatically.<br>
+            // Press F12 or Ctrl + Shift + I<br>
+            // to open Developer Tools and view the Console.
+        </div>
+        
+        <p>You can also type calculator.add(5, 10) directly into the console yourself!</p>
+    </div>
+
+    <script>
+        // Assignment Name: Console Challenge
+        // Description: Write JS programs for calculator operations inside the browser console.
+
+        const calculator = {
+            add: function(a, b) {
+                const result = a + b;
+                console.log(`%c[Addition] %c${a} + ${b} = ${result}`, 'color: #38bdf8; font-weight: bold;', 'color: white;');
+                return result;
+            },
+            subtract: function(a, b) {
+                const result = a - b;
+                console.log(`%c[Subtraction] %c${a} - ${b} = ${result}`, 'color: #f43f5e; font-weight: bold;', 'color: white;');
+                return result;
+            },
+            multiply: function(a, b) {
+                const result = a * b;
+                console.log(`%c[Multiplication] %c${a} × ${b} = ${result}`, 'color: #10b981; font-weight: bold;', 'color: white;');
+                return result;
+            },
+            divide: function(a, b) {
+                if (b === 0) {
+                    console.error("Division by zero is not allowed!");
+                    return "Error";
+                }
+                const result = a / b;
+                console.log(`%c[Division] %c${a} ÷ ${b} = ${result}`, 'color: #f59e0b; font-weight: bold;', 'color: white;');
+                return result;
+            }
+        };
+
+        // Automatic Output Demonstration
+        console.log("%c============== CALCULATOR STARTED ==============", "color: #e2e8f0; font-weight: bold; font-size: 14px;");
+        console.log("Welcome to Sudeep's Console Challenge (Assignment 5)!");
+        console.log("Running some automated calculations below:\n\n");
+
+        calculator.add(15, 27);
+        calculator.subtract(100, 42);
+        calculator.multiply(12, 12);
+        calculator.divide(250, 5);
+        calculator.divide(10, 0); // Demonstrating error handling
+
+        console.log("\n%cTry it yourself! Type %ccalculator.add(10, 20)%c in the console and hit Enter.", "color: #94a3b8", "color: #a7f3d0; background: #000; padding: 2px 4px; border-radius: 4px;", "color: #94a3b8");
+        console.log("%c==============================================", "color: #e2e8f0; font-weight: bold; font-size: 14px;");
+
+    </script>
+
+</body>
+</html>

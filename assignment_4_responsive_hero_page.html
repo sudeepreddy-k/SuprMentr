@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Hero Page</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-color: #f8fafc;
+            --text-dark: #0f172a;
+            --text-light: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            min-height: 100vh;
+            /* Flexbox to center the hero section vertically on the page */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* The Hero Section Container */
+        .hero {
+            /* Use Flexbox for layout */
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            
+            max-width: 1200px;
+            width: 90%;
+            margin: auto;
+            padding: 60px 40px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Left Side: Text Content */
+        .hero-content {
+            /* Take up 50% of the space */
+            flex: 1;
+            /* Use Flexbox internally to stack text */
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .badge {
+            align-self: flex-start;
+            background-color: #dbeafe;
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--text-dark);
+        }
+
+        .hero-title span {
+            color: var(--primary);
+        }
+
+        .hero-description {
+            font-size: 1.125rem;
+            color: var(--text-light);
+            line-height: 1.6;
+            max-width: 500px;
+        }
+
+        /* Action Buttons */
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: #f1f5f9;
+            color: var(--text-dark);
+        }
+
+        .btn-secondary:hover {
+            background-color: #e2e8f0;
+            transform: translateY(-2px);
+        }
+
+        /* Right Side: Image */
+        .hero-image-container {
+            /* Take up 50% of the space */
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            object-fit: cover;
+            border: 4px solid white;
+        }
+
+        /* Mobile Responsiveness Rules */
+        @media (max-width: 900px) {
+            .hero {
+                /* Change flex direction to stack vertically on smaller screens */
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 20px;
+                gap: 30px;
+            }
+
+            .hero-content {
+                align-items: center;
+            }
+
+            .badge {
+                align-self: center;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-actions {
+                /* Stack buttons vertically on very small screens, or keep side-by-side */
+                flex-direction: row;
+                justify-content: center;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 200px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-actions {
+                flex-direction: column;
+            }
+            .btn {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        
+        <!-- Target content area -->
+        <div class="hero-content">
+            <h1 class="hero-title">Sudeep <span>Reddy K</span></h1>
+            <p class="hero-description">
+                An ambitious Information Science & Engineering undergraduate bridging the gap between innovative ideas and scalable software solutions. Let's build something extraordinary together.
+            </p>
+            <div class="hero-actions">
+                <a href="assignment_3_make_it_beautiful.html" class="btn btn-primary">View Projects</a>
+                <a href="mailto:sudeepreddyk53@gmail.com" class="btn btn-secondary">Contact Me</a>
+            </div>
+        </div>
+
+        <!-- Target image area -->
+        <div class="hero-image-container">
+            <!-- Utilizing Sudeep's photo that is locally available -->
+            <img src="sudeep photo.jpg" alt="Sudeep's Hero Profile" class="hero-image">
+        </div>
+
+    </section>
+
+</body>
+</html>
